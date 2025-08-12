@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Su Ayak İzi Hesaplayıcı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+
+body {
+  margin: 0; padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3, #f9f9f9);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333;
+}
+
+@keyframes gradientShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+header {
+  width: 100%;
+  padding: 30px 20px 20px;
+  background: rgba(255 255 255 / 0.85);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  position: relative;
+}
+
+header svg {
+  width: 60px; height: 60px;
+  fill: #4da6ff;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15));
+  flex-shrink: 0;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  background: linear-gradient(45deg, #0099ff, #00ccff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  margin: 0;
+  user-select: text;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #555;
+  width: 100%;
+  text-align: center;
+  margin: 8px 0 0;
+  user-select: text;
+}
+
+/* Butonlar */
+.header-btn {
+  position: absolute;
+  top: 25px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #0099ff, #00ccff);
+  color: white;
+  border: none;
+  border-radius: 35px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0,140,255,0.5);
+  user-select: none;
+  transition: background 0.3s ease;
+}
+
+.header-btn:hover {
+  background: linear-gradient(45deg, #007acc, #0099ff);
+}
+
+#projectsBtn {
+  right: 25px;
+}
+
+#examplesBtn {
+  right: 180px;
+}
+
+#aboutBtn {
+  left: 25px;
+}
+
+.container {
+  background: rgba(255,255,255,0.95);
+  padding: 40px 40px 50px;
+  border-radius: 30px;
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.15),
+    0 0 40px 10px rgba(0, 153, 255, 0.15);
+  max-width: 700px;
+  width: 90%;
+  margin: 30px auto 60px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  position: relative;
+  min-height: 400px;
+}
+
+.question {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #007acc;
+}
+
+.info {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+input[type=number] {
+  padding: 15px 18px;
+  font-size: 1.3rem;
+  border: 2.5px solid #00aaff;
+  border-radius: 15px;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  box-shadow: 0 0 8px rgba(0,170,255,0.3);
+  text-align: center;
+}
+
+input[type=number]:focus {
+  border-color: #005f99;
+  box-shadow: 0 0 15px #0099ff;
+}
+
+button {
+  margin-top: 35px;
+  padding: 15px 40px;
+  font-size: 1.4rem;
+  background: linear-gradient(45deg, #0099ff, #00ccff);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,170,255,0.4);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 700;
+  user-select: none;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #007acc, #0099ff);
+  box-shadow: 0 8px 25px rgba(0,140,255,0.7);
+}
+
+button:disabled {
+  background: #cccccc;
+  box-shadow: none;
+  cursor: not-allowed;
+  color: #666;
+}
+
+.result {
+  margin-top: 40px;
+  text-align: left;
+  font-size: 1.25rem;
+  color: #004d40;
+  background: #e0f7fa;
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 5px 18px rgba(0, 102, 102, 0.2);
+  user-select: text;
+}
+
+.result h2 {
+  color: #00796b;
+  margin-bottom: 18px;
+}
+
+.result p {
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+#extraInfo {
+  display: none;
+  text-align: left;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: #02475e;
+  background: #d9f0f9;
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 5px 18px rgba(0, 70, 90, 0.25);
+  max-height: 600px;
+  overflow-y: auto;
+  margin-top: 40px;
+  user-select: text;
+}
+
+#extraInfo button {
+  display: block;
+  margin: 30px auto 0;
+  font-size: 1.3rem;
+  padding: 12px 36px;
+  border-radius: 35px;
+  background: linear-gradient(45deg, #007acc, #0099ff);
+  box-shadow: 0 6px 20px rgba(0,140,255,0.5);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+#extraInfo button:hover {
+  background: linear-gradient(45deg, #005f99, #007acc);
+}
+
+#projectsPage, #examplesPage, #aboutPage {
+  display: none;
+  max-width: 700px;
+  width: 90%;
+  margin: 40px auto 60px;
+  background: #f0fcff;
+  border-radius: 25px;
+  padding: 35px 30px 50px;
+  box-shadow: 0 8px 25px rgba(0, 153, 255, 0.2);
+  color: #004a70;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  user-select: text;
+  text-align: left;
+}
+
+#projectsPage h2, #examplesPage h2, #aboutPage h2 {
+  color: #007acc;
+  margin-bottom: 15px;
+  text-align: right;
+  font-weight: 800;
+  font-size: 1.8rem;
+  line-height: 1.3;
+  padding-right: 20px;
+}
+
+#projectsPage p, #examplesPage p, #aboutPage p {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 25px;
+  color: #006080;
+}
+
+#projectsPage ul, #examplesPage ul, #aboutPage ul {
+  list-style: disc inside;
+  margin-left: 10px;
+  margin-bottom: 30px;
+}
+
+#projectsPage ul li, #examplesPage ul li, #aboutPage ul li {
+  margin-bottom: 12px;
+}
+
+#projectsPage button, #examplesPage button, #aboutPage button {
+  display: block;
+  margin: 0 auto;
+  font-size: 1.25rem;
+  padding: 14px 40px;
+  border-radius: 35px;
+  background: linear-gradient(45deg, #0099ff, #00ccff);
+  box-shadow: 0 6px 20px rgba(0,170,255,0.6);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+#projectsPage button:hover, #examplesPage button:hover, #HakkımızdaPage button:hover {
+  background: linear-gradient(45deg, #007acc, #0099ff);
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  .question {
+    font-size: 1.5rem;
+  }
+  input[type=number] {
+    width: 100%;
+  }
+  .container {
+    padding: 30px 20px 40px;
+  }
+  #extraInfo {
+    max-height: 400px;
+  }
+  #projectsPage, #examplesPage, #aboutPage {
+    max-height: 400px;
+  }
+  #examplesBtn {
+    right: 25px;
+    top: 80px;
+  }
+  #aboutBtn {
+    position: static;
+    margin-top: 15px;
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M32 2C18 20 8 34 8 46a24 24 0 0048 0c0-12-10-26-24-44z"></path>
+  </svg>
+  <div>
+    <h1>💧 Su Ayak İzi Hesaplayıcı</h1>
+    <p>Günlük yaşamınızdaki su tüketiminizi hesaplayın ve su tasarrufu önerileri alın.</p>
+  </div>
+  <button id="aboutBtn" class="header-btn" title="Hakkımızda">Hakkımızda</button>
+  <button id="projectsBtn" class="header-btn" title="Projeler">Projeler</button>
+  <button id="examplesBtn" class="header-btn" title="Örnekler">Örnekler</button>
+</header>
+
+<div class="container" id="mainContainer" style="display: block;">
+  <div id="questionArea" style="display: block;">
+    <div class="question">Duş süresi (dakika/gün)</div>
+    <div class="info">💧 Ortalama su tüketimi: 10 litre/günlük</div>
+    <input type="number" id="answerInput" min="0" placeholder="0">
+  </div>
+  <button id="nextBtn" style="display: inline-block;">İleri</button>
+  <div class="result" id="result" style="display: none;"></div>
+  <div id="extraInfo" style="display: none;">
+    <h2>💧 Suyun Önemi ve Yapılabilecekler</h2>
+    <p>
+      Su, yaşamın temel kaynağıdır ve hem insanlar hem doğa için vazgeçilmezdir. Dünya yüzeyinin yaklaşık %71'i suyla kaplı olsa da, kullanılabilir tatlı su kaynakları oldukça sınırlıdır. Bu nedenle, suyun bilinçli kullanımı hem bireysel hem toplumsal açıdan büyük önem taşır.
+    </p>
+    <p>
+      Hızla artan nüfus, endüstriyel gelişmeler ve iklim değişikliği gibi faktörler, su kaynaklarımızın azalmasına ve kirlenmesine yol açmaktadır. Su kıtlığı sadece gelişmekte olan ülkelerde değil, gelişmiş ülkelerde de ciddi bir tehdit haline gelmiştir. Bu durum, tarımdan sanayiye, günlük yaşamdan ekosistemlere kadar pek çok alanı doğrudan etkiler.
+    </p>
+    <p>
+      Su ayak izimizi küçültmek için bireyler olarak yapabileceklerimiz oldukça fazladır:
+    </p>
+    <ul>
+      <li><strong>Su tüketimini azaltmak:</strong> Günlük hayatta suyu gereksiz yere açık bırakmamak, kısa duş almak, muslukları tam kapatmak basit ama etkili yöntemlerdir.</li>
+      <li><strong>Verimli cihazlar kullanmak:</strong> Su tasarruflu duş başlıkları, çift kademeli sifonlar ve enerji tasarruflu çamaşır makineleri kullanmak hem su hem enerji tasarrufu sağlar.</li>
+      <li><strong>Gıda tercihlerine dikkat etmek:</strong> Kırmızı et üretimi yüksek su tüketimine sebep olur. Bitkisel bazlı beslenmeye yönelmek veya et tüketimini azaltmak su ayak izini önemli ölçüde düşürür.</li>
+      <li><strong>Atık suyu değerlendirmek:</strong> Bahçe sulamasında gri su kullanımı ya da yağmur suyu toplama sistemleri kurmak, doğal kaynakların korunmasına katkı sağlar.</li>
+      <li><strong>Farkındalık yaratmak:</strong> Aile ve çevremizde suyun önemi hakkında bilinçlendirme yapmak, toplumsal su tasarrufuna katkı sağlar.</li>
+      <li><strong>Tarımda su yönetimi:</strong> Damla sulama gibi teknolojilerle sulama yaparak su israfı önlenebilir.</li>
+      <li><strong>Su kaynaklarını korumak:</strong> Nehir, göl ve yer altı sularını kirletmemek, atıkları uygun şekilde bertaraf etmek uzun vadede suyun temiz kalmasını sağlar.</li>
+    </ul>
+    <p>
+      Bu adımlar bireysel olarak atılabilecek küçük ama etkili adımlardır. Toplum olarak suyu korumak içinse devlet politikaları, teknolojik yatırımlar ve küresel iş birliği gereklidir. Ancak her büyük değişim küçük adımlarla başlar.
+    </p>
+    <p>
+      Siz de bu sayede hem kendi su ayak izinizi fark etmiş oldunuz hem de su tasarrufu için önemli bilgiler öğrendiniz. Unutmayın, her damla su kıymetlidir!
+    </p>
+    <button id="finishBtn">Anladım, Teşekkürler!</button>
+  </div>
+</div>
+
+<!-- Projeler sayfası -->
+<div id="projectsPage" style="display: none;">
+  <h2>Su Tasarruf Projeleri ve Uygulamaları</h2>
+  <p>
+    Türkiye'de ve dünyada uygulanan başarılı su tasarruf projeleri ve evde uygulayabileceğiniz pratik çözümler:
+  </p>
+
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-icon">🚜</span>
+      <h3>1. Tarımda Yapay Zeka Destekli Sulama Otomasyonu</h3>
+    </div>
+    <div class="project-details">
+      <p><strong>Uygulayan:</strong> Tarım ve Orman Bakanlığı</p>
+      <p><strong>Uygulama Alanı:</strong> Adana, Afyonkarahisar, Denizli ve 7 bölgede 110 bin dekar arazi</p>
+      <p><strong>Amaç:</strong> Tarımda gereksiz su kullanımını önlemek, verimi artırmak</p>
+      
+      <div class="how-it-works">
+        <h4>Nasıl Çalışıyor?</h4>
+        <ul>
+          <li>Toprak nem sensörleri ve otomatik vanalar kullanılıyor</li>
+          <li>Bitkinin ihtiyacına göre su veriliyor, fazlası engelleniyor</li>
+          <li>Yapay zeka, hava durumu ve toprak verilerini analiz ederek sulama zamanını belirliyor</li>
+        </ul>
+      </div>
+      <div class="project-result success">
+        <strong>Sonuç:</strong> %40'a varan su tasarrufu sağlandı
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-icon">🏡</span>
+      <h3>2. Evde Su Tasarrufu Projesi – 7 Adımda Başla</h3>
+    </div>
+    <div class="project-details">
+      <p><strong>Uygulama Alanı:</strong> Her evde kolayca uygulanabilir</p>
+      <p><strong>Amaç:</strong> Günlük yaşamda su israfını önlemek</p>
+      
+      <div class="how-it-works">
+        <h4>Adımlar:</h4>
+        <ol>
+          <li><strong>Aeratör Tak:</strong> Musluk başlığına aparat ekleyerek %30 debi düşürülür</li>
+          <li><strong>Çift Kademeli Rezervuar:</strong> Küçük tuşla sifon başına 4 litre tasarruf</li>
+          <li><strong>Gri Su Yönlendirmesi:</strong> Lavabo ve duş suyu klozet veya bahçeye yönlendirilir</li>
+          <li><strong>Dakika Kum Saati:</strong> Duş süresini 5 dakikaya indirir</li>
+          <li><strong>Tam Dolu Makine Kullanımı:</strong> Bulaşık ve çamaşır makineleri tam dolu çalıştırılır</li>
+          <li><strong>Rezervuara Şişe Koyma:</strong> Her sifonda 1,5 litre tasarruf</li>
+          <li><strong>Kuraklığa Dayanıklı Bitkiler:</strong> Lavanta, kaktüs gibi türler ekstra sulama istemez</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-icon">🌧️</span>
+      <h3>3. Yağmur Suyu Toplama Sistemi</h3>
+    </div>
+    <div class="project-details">
+      <div class="how-it-works">
+        <h4>Nasıl Çalışır?</h4>
+        <ul>
+          <li>Çatılara oluk filtresi ve varil yerleştirilir</li>
+          <li>Her metrekareden yılda 600 litre su toplanabilir</li>
+          <li>Bahçe sulama ve temizlikte kullanılabilir</li>
+        </ul>
+      </div>
+      <div class="project-result info">
+        <strong>Avantajı:</strong> Şebeke suyuna bağımlılığı azaltır, fatura düşer
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-icon">🏙️</span>
+      <h3>4. Akıllı Park Sulama Projesi</h3>
+    </div>
+    <div class="project-details">
+      <p><strong>Uygulama Alanı:</strong> Şehir parkları</p>
+      <p><strong>Teknoloji:</strong> Toprak nem sensörü + otomatik vana</p>
+      <div class="project-result success">
+        <strong>Sonuç:</strong> Yaz aylarında %40 daha az su tüketimi
+      </div>
+      
+      <div class="how-it-works">
+        <h4>Nasıl Çalışır?</h4>
+        <ul>
+          <li>Sensör toprağın nemini ölçer</li>
+          <li>"Toprak doygun" sinyaliyle vana kapanır</li>
+          <li>Gereksiz sulama engellenir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="savings-table">
+    <h3>📊 Tasarruf Tablosu – Evde Proje &amp; Yıllık Kazanç</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Proje Adımı</th>
+          <th>Kurulum Maliyeti (₺)</th>
+          <th>Yıllık Su Tasarrufu (L)</th>
+          <th>Yıllık Tasarruf (₺)*</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Aeratör + Kum Saati</td>
+          <td>300</td>
+          <td>9.000</td>
+          <td>225</td>
+        </tr>
+        <tr>
+          <td>Çift Kademeli Rezervuar</td>
+          <td>450</td>
+          <td>11.000</td>
+          <td>275</td>
+        </tr>
+        <tr>
+          <td>Gri Su Hattı</td>
+          <td>1.200</td>
+          <td>20.000</td>
+          <td>500</td>
+        </tr>
+        <tr>
+          <td>Yağmur Varili</td>
+          <td>700</td>
+          <td>7.500</td>
+          <td>190</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-note">* Su birim fiyatı 2,5 ₺/m³ varsayılmıştır</p>
+  </div>
+
+  <button id="backToMainBtn">Ana Sayfaya Dön</button>
+</div>
+
+<!-- Örnekler sayfası -->
+<div id="examplesPage" style="display: none;">
+  <h2>Su Ayak İzi Örnekleri ve Türkiye'deki Su Krizi</h2>
+  <p>
+    Günlük yaşamda kullandığımız ürünlerin su tüketimi ve Türkiye'de kuruyan su kaynaklarının çarpıcı örnekleri:
+  </p>
+
+  <div class="water-crisis-card">
+    <h3>🏞️ 1. Eber Gölü – Afyonkarahisar</h3>
+    <p><strong>Konum:</strong> Afyonkarahisar'ın Bolvadin ilçesi sınırlarında yer alır. Türkiye'nin önemli tatlı su göllerinden biriydi.</p>
+    <p><strong>Hikâyesi:</strong> Eber Gölü, sazlıkları, kuş çeşitliliği ve balıkçılığıyla bölge halkının geçim kaynağıydı. Ancak son yıllarda göl, kuraklık ve bilinçsiz su kullanımı nedeniyle neredeyse tamamen kurudu. 2023 yılında gölün zemini 1 metreye kadar çöktü. Gölün çevresinde yaşayan insanlar artık balıkçılık yapamıyor; kuşlar göç etti, sazlıklar kurudu.</p>
+  </div>
+
+  <div class="water-crisis-card">
+    <h3>🌊 2. Büyük Menderes Nehri – Denizli</h3>
+    <p><strong>Konum:</strong> Ege Bölgesi'nde doğup Aydın üzerinden Ege Denizi'ne dökülen Türkiye'nin en uzun nehirlerinden biri.</p>
+    <p><strong>Hikâyesi:</strong> 2023 yazında yaşanan kuraklık, nehrin debisini kritik seviyelere düşürdü. Denizli'nin Çal ilçesinde 852 yıllık geleneksel "sudan koyun geçirme" bayramı, nehirde yeterli su olmadığı için iptal edildi. Nehirdeki su seviyesi o kadar düştü ki, bazı yerlerde su tamamen çekildi ve nehir yatağı çatladı.</p>
+  </div>
+
+  <div class="water-crisis-card">
+    <h3>🏞️ 3. Meriç Nehri – Edirne</h3>
+    <p><strong>Konum:</strong> Bulgaristan'dan doğup Türkiye üzerinden Ege Denizi'ne dökülen sınır nehri.</p>
+    <p><strong>Hikâyesi:</strong> 2023 yazında yaşanan kuraklık, nehrin debisini ciddi şekilde düşürdü. Tarım alanları susuz kalınca, Devlet Su İşleri (DSİ) elektrik santralinden su bırakmak zorunda kaldı. Meriç'in su seviyesi o kadar düştü ki, bazı yerlerde nehir yatağına yürüyerek geçmek mümkün hale geldi.</p>
+  </div>
+
+  <div class="water-crisis-card">
+    <h3>🏞️ 4. Tunca Nehri – Edirne</h3>
+    <p><strong>Konum:</strong> Bulgaristan'dan doğup Edirne'de Meriç Nehri'ne katılan bir yan kol.</p>
+    <p><strong>Hikâyesi:</strong> 2023 yazında su akışı durdu, nehir yatağı çamurla kaplandı ve kötü kokular yayılmaya başladı. Nehirdeki canlılar öldü, çevresindeki yeşil alanlar sarardı. Tunca'nın kuruması, Edirne'nin doğal güzelliğini ve turistik cazibesini de olumsuz etkiledi.</p>
+  </div>
+<!-- Hakkımda Sayfası -->
+<div id="HakkımızdaPage" class="page" style="display:none;">
+    <h2>Hakkımızda</h2>
+    <p>
+        Merhaba! Ben bu su ayak izi hesaplama uygulamasını geliştiren bir yapay zeka destekli asistanım.  
+        Amacım, insanların günlük yaşamlarında tükettikleri su miktarını fark etmelerini sağlamak  
+        ve su tasarrufu konusunda bilinçlendirmektir.
+    </p>
+    <p>
+        Bu uygulamada günlük aktivitelerinizin ne kadar su harcadığını hesaplayabilir  
+        ve su tüketiminizi azaltmak için ipuçları öğrenebilirsiniz.
+    </p>
+    <p>💧 Unutmayın: Küçük adımlar, büyük değişiklikler yaratır!</p>
+    <button onclick="showPage(&#39;homePage&#39;)">Ana Sayfaya Dön</button>
+  <div class="water-footprint-examples">
+    <h3>🛒 Günlük Ürünlerin Su Ayak İzi</h3>
+    <ul>
+      <li><strong>1 kg Kırmızı Et:</strong> 15,000 litre su</li>
+      <li><strong>1 kg Tavuk Eti:</strong> 4,300 litre su</li>
+      <li><strong>1 kg Pirinç:</strong> 2,500 litre su</li>
+      <li><strong>1 Bardak Kahve (125ml):</strong> 140 litre su</li>
+      <li><strong>1 Bardak Çay (250ml):</strong> 30 litre su</li>
+      <li><strong>1 Adet Pamuklu Tişört:</strong> 2,700 litre su</li>
+      <li><strong>1 Adet Kot Pantolon:</strong> 7,600 litre su</li>
+      <li><strong>1 Adet A4 Kağıt:</strong> 10 litre su</li>
+    </ul>
+  </div>
+
+  <p class="crisis-warning">
+    Bu örnekler, su kaynaklarımızın ne kadar hızla tükendiğini ve günlük seçimlerimizin su ayak izimizi nasıl etkilediğini gösteriyor. Küçük değişikliklerle büyük farklar yaratabiliriz!
+  </p>
+
+  <button id="backToMainFromExamplesBtn">Ana Sayfaya Dön</button>
+</div>
+
+<!-- Hakkımızda sayfası -->
+<div id="HakkımızdaPage">
+  <h2>Hakkımızda</h2>
+  <p>
+    Su Ayak İzi Hesaplayıcı, su kaynaklarının korunması ve bilinçli su kullanımı konusunda farkındalık yaratmak amacıyla geliştirilmiştir.
+  </p>
+
+  <h3>Misyonumuz</h3>
+  <p>
+    Su, yaşamın temel kaynağıdır. Ancak dünya nüfusunun artması, iklim değişikliği ve bilinçsiz tüketim nedeniyle temiz su kaynakları hızla tükenmektedir. Misyonumuz, bireylerin günlük yaşamlarında ne kadar su tükettiklerini fark etmelerini sağlamak ve su tasarrufu konusunda bilinçlendirmektir.
+  </p>
+
+  <h3>Vizyonumuz</h3>
+  <p>
+    Toplumda su tasarrufu bilincini yaygınlaştırmak ve her bireyin su ayak izini azaltmasına yardımcı olmak. Gelecek nesillere daha yaşanabilir bir dünya bırakmak için çalışıyoruz.
+  </p>
+
+  <h3>Ekibimiz</h3>
+  <ul>
+    <li><strong>Ahmet Yılmaz</strong> - Proje Yöneticisi</li>
+    <li><strong>Ayşe Demir</strong> - Çevre Mühendisi</li>
+    <li><strong>Mehmet Kaya</strong> - Yazılım Geliştirici</li>
+    <li><strong>Zeynep Şahin</strong> - İçerik Uzmanı</li>
+  </ul>
+
+  <h3>İletişim</h3>
+  <p>
+    Soru ve önerileriniz için bize ulaşabilirsiniz:<br>
+    <strong>E-posta:</strong> info@suayakizi.org<br>
+    <strong>Telefon:</strong> 0212 123 45 67
+  </p>
+<button onclick="showPage(&#39;aboutBtn&#39;)">Hakkımda</button>
+
+  <button id="backToMainFromAboutBtn">Ana Sayfaya Dön</button>
+</div>
+<div style="max-width:800px; margin:50px auto; padding:20px; background:#f9fff9; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); font-family:&#39;Poppins&#39;, sans-serif;">
+  <h2 style="color:#2e7d32;">YEŞİL SU AYAK İZİ</h2>
+  <p>Tarım ve orman üretim büyümesinde tüketilen yağmur suyu miktarıdır. Topraktan buharlaşan ve ürün içerisinde hapsolan su miktarını gösterir.</p>
+  <img src="./Su Ayak İzi Hesaplayıcı_files/yesil-su.png" alt="Yeşil Su Ayak İzi" style="max-width:100%; border-radius:10px; margin-bottom:20px;">
+
+  <h2 style="color:#0277bd;">MAVİ SU AYAK İZİ</h2>
+  <p>Ürün ve ürünlerin üretimlerinin gerçekleşebilmesi için tüketilen yüzeysel ve yeraltı suyu miktarıdır.</p>
+  <img src="./Su Ayak İzi Hesaplayıcı_files/mavi-su.png" alt="Mavi Su Ayak İzi" style="max-width:100%; border-radius:10px; margin-bottom:20px;">
+
+  <h2 style="color:#6a1b9a;">GRİ SU AYAK İZİ</h2>
+  <p>Bir ürünün tüm üretim süreçlerinde kirletilen temiz su miktarıdır.</p>
+  <img src="./Su Ayak İzi Hesaplayıcı_files/gri-su.png" alt="Gri Su Ayak İzi" style="max-width:100%; border-radius:10px;">
+</div>
+
+
+
+<script>
+const activities = [
+  { name: "Duş süresi (dakika/gün)", water: 10, freq: "günlük" },
+  { name: "Sifon kullanımı (kez/gün)", water: 9, freq: "günlük" },
+  { name: "Musluk kullanımı (dakika/gün)", water: 6, freq: "günlük" },
+  { name: "Çamaşır makinesi (kez/hafta)", water: 60, freq: "haftalık" },
+  { name: "Bulaşık makinesi (kez/hafta)", water: 12, freq: "haftalık" },
+  { name: "Kırmızı et tüketimi (kg/hafta)", water: 15000, freq: "haftalık" },
+  { name: "Tavuk eti (kg/hafta)", water: 4300, freq: "haftalık" },
+  { name: "Balık (kg/hafta)", water: 3300, freq: "haftalık" },
+  { name: "Süt (litre/gün)", water: 1000, freq: "günlük" },
+  { name: "Peynir (kg/hafta)", water: 5000, freq: "haftalık" },
+  { name: "Kahve (fincan/gün)", water: 140, freq: "günlük" },
+  { name: "Çay (bardak/gün)", water: 30, freq: "günlük" },
+  { name: "Pamuklu tişört (adet/yıl)", water: 2700, freq: "yıllık" },
+  { name: "Kot pantolon (adet/yıl)", water: 7600, freq: "yıllık" },
+  { name: "Bahçe sulama (litre/gün)", water: 1, freq: "günlük" },
+  { name: "Uçak seyahati (saat/yıl)", water: 10000, freq: "yıllık" }
+];
+
+let current = 0;
+let answers = [];
+
+const questionArea = document.getElementById("questionArea");
+const nextBtn = document.getElementById("nextBtn");
+const resultArea = document.getElementById("result");
+const extraInfo = document.getElementById("extraInfo");
+
+const aboutBtn = document.getElementById("aboutBtn");
+const projectsBtn = document.getElementById("projectsBtn");
+const examplesBtn = document.getElementById("examplesBtn");
+const projectsPage = document.getElementById("projectsPage");
+const examplesPage = document.getElementById("examplesPage");
+const aboutPage = document.getElementById("aboutPage");
+const mainContainer = document.getElementById("mainContainer");
+const backToMainBtn = document.getElementById("backToMainBtn");
+const backToMainFromExamplesBtn = document.getElementById("backToMainFromExamplesBtn");
+const backToMainFromAboutBtn = document.getElementById("backToMainFromAboutBtn");
+const finishBtn = document.getElementById("finishBtn");
+
+function showQuestion() {
+  const act = activities[current];
+  questionArea.innerHTML = `
+    <div class="question">${act.name}</div>
+    <div class="info">💧 Ortalama su tüketimi: ${act.water.toLocaleString()} litre/${act.freq}</div>
+    <input type="number" id="answerInput" min="0" placeholder="0" />
+  `;
+  resultArea.innerHTML = "";
+  extraInfo.style.display = "none";
+  questionArea.style.display = "block";
+  nextBtn.style.display = "inline-block";
+  resultArea.style.display = "none";
+}
+
+function showResult() {
+  let total = 0;
+  activities.forEach((act, i) => {
+    let multiplier = act.freq === "günlük" ? 365 : act.freq === "haftalık" ? 52 : 1;
+    total += answers[i] * act.water * multiplier;
+  });
+
+  const turkeyAvg = 550000;
+  const comparison = total > turkeyAvg
+    ? "🇹🇷 Türkiye ortalamasının ÜSTÜNDESİN"
+    : "🇹🇷 Türkiye ortalamasının ALTINDASIN";
+
+  const advice = `
+    <h2>Su Tasarrufu Tavsiyeleri 🌱</h2>
+    <p>🚿 <strong>Duş süresi:</strong> Duşta geçen zamanı azaltmak yılda binlerce litre su tasarrufu sağlar. Sabah duşlarını kısa tutmak hem çevreye hem sana iyi gelir.</p>
+    <p>🚽 <strong>Sifon kullanımı:</strong> Gereksiz sifon çekimlerinden kaçın. Yeni nesil çift kademeli sifonlar %50'ye kadar su tasarrufu sağlar.</p>
+    <p>🧺 <strong>Çamaşır ve bulaşık makineleri:</strong> Tam dolu çalıştırmak hem su hem enerji tasarrufu sağlar. Kısa programlar çoğu zaman yeterlidir.</p>
+    <p>🍖 <strong>Et tüketimi:</strong> Kırmızı etin su ayak izi çok yüksektir. Haftada bir gün etsiz beslenmeyi denemek bile büyük fark yaratır.</p>
+    <p>🥛 <strong>Süt ve süt ürünleri:</strong> Alternatif olarak bitkisel sütler (badem, yulaf, soya) daha düşük su tüketimine sahiptir.</p>
+    <p>👕 <strong>Giyim alışkanlıkları:</strong> Daha az ama kaliteli kıyafet almak su tüketimini azaltır. İkinci el alışveriş hem çevreci hem ekonomik.</p>
+    <p>🌿 <strong>Bahçe sulama:</strong> Sabah erken veya akşam saatlerinde sulama yapmak buharlaşmayı azaltır. Damla sulama sistemleri çok daha verimlidir.</p>
+    <p>✈️ <strong>Seyahat:</strong> Uçak yerine tren veya otobüs tercih etmek su ve karbon ayak izini azaltır. Dijital toplantılar da iyi bir alternatif.</p>
+    <p>💡 <strong>Kişisel öneri:</strong> Her gün küçük bir adım at. Örneğin duşta sadece bir şarkı süresince kalmak bile tasarruf sağlar.</p>
+    <button id="toExtraBtn">İleri</button>
+  `;
+
+  questionArea.style.display = "none";
+  nextBtn.style.display = "none";
+  resultArea.style.display = "block";
+  resultArea.innerHTML = `
+    <h2>Yıllık Su Ayak İziniz: ${total.toLocaleString()} litre</h2>
+    <p><strong>${comparison}</strong></p>
+    ${advice}
+  `;
+
+  document.getElementById("toExtraBtn").onclick = () => {
+    resultArea.style.display = "none";
+    extraInfo.style.display = "block";
+  };
+}
+
+nextBtn.onclick = () => {
+  const input = document.getElementById("answerInput");
+  if (!input) return;
+
+  const value = parseFloat(input.value);
+  if (isNaN(value) || value < 0) {
+    alert("Lütfen 0 veya daha büyük geçerli bir sayı giriniz.");
+    return;
+  }
+
+  answers.push(value);
+  current++;
+
+  if (current < activities.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+};
+
+finishBtn.onclick = () => {
+  current = 0;
+  answers = [];
+  extraInfo.style.display = "none";
+  resultArea.style.display = "none";
+  questionArea.style.display = "block";
+  nextBtn.style.display = "inline-block";
+  showQuestion();
+};
+
+projectsBtn.onclick = () => {
+  mainContainer.style.display = "none";
+  projectsPage.style.display = "block";
+  examplesPage.style.display = "none";
+};
+
+examplesBtn.onclick = () => {
+  mainContainer.style.display = "none";
+  examplesPage.style.display = "block";
+  projectsPage.style.display = "none";
+};
+
+backToMainBtn.onclick = () => {
+  projectsPage.style.display = "none";
+  mainContainer.style.display = "block";
+};
+
+backToMainFromExamplesBtn.onclick = () => {
+  examplesPage.style.display = "none";
+  mainContainer.style.display = "block";
+};
+
+window.onload = () => {
+  showQuestion();
+  function showResult() {
+  let total = 0;
+  activities.forEach((act, i)) = {
+};
+  }
+}
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</div></body></html>
